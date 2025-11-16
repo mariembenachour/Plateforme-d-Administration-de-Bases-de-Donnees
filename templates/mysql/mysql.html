@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de la Base de Données</title>
+    <style>
+       
+        body {
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .content {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+        form, .result {
+            width: 45%;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background: #0078d4;
+            color: white;
+            text-transform: uppercase;
+        }
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        tr:hover {
+            background: #e8f4fd;
+        }
+        h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+                align-items: center;
+            }
+            form, .result {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h2>Gestion de la Base de Données</h2>
+
+<div>
+<table>
+    <tr>
+        <th>Code Compte</th>
+        <th>Code Gouvernorat</th>
+        <th>Code Client</th>
+        <th>Email</th>
+        <th>Type Compte</th>
+        <th>Rue</th>
+        <th>Ville</th>
+        <th>Localité</th>
+        <th>Délégation</th>
+        <th>Code Postal</th>
+        <th>Téléphone Fixe</th>
+        <th>Actif</th>
+        <th>Date Ajout</th>
+        <th>Date Modification</th>
+        <th>GUID</th>
+        <th>Type Opération</th>
+        <th>SMS</th>
+        <th>Image</th>
+        <th>Numéro Carte Fidélité</th>
+        <th>État Carte Fidélité</th>
+        <th>Is Web</th>
+        <th>SLA</th>
+    </tr>
+    {% for compte in comptes %}
+    <tr>
+        <td>{{ compte.code_compte }}</td>
+        <td>{{ compte.code_gouvernorat }}</td>
+        <td>{{ compte.code_client }}</td>
+        <td>{{ compte.email }}</td>
+        <td>{{ compte.type_compte }}</td>
+        <td>{{ compte.rue }}</td>
+        <td>{{ compte.ville }}</td>
+        <td>{{ compte.localite }}</td>
+        <td>{{ compte.delegation }}</td>
+        <td>{{ compte.code_postal }}</td>
+        <td>{{ compte.tel_fixe }}</td>
+        <td>{{ compte.actif }}</td>
+        <td>{{ compte.date_ajout }}</td>
+        <td>{{ compte.date_modification }}</td>
+        <td>{{ compte.guid }}</td>
+        <td>{{ compte.type_operation }}</td>
+        <td>{{ compte.sms }}</td>
+        <td>{{ compte.image }}</td>
+        <td>{{ compte.num_carte_fidelite }}</td>
+        <td>{{ compte.etat_carte_fidelite }}</td>
+        <td>{{ compte.isweb }}</td>
+        <td>{{ compte.sla }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+
+<div class="content">
+<form method="POST">
+    {% csrf_token %}
+    <label for="table">Table :</label>
+    <input type="text" name="table" value="comptes" readonly />
+
+    <label for="column">Colonne :</label>
+    <select name="column" id="column">
+        <option value="*">Tous les champs</option>
+        <option value="code_compte">Code Compte</option>
+        <option value="code_gouvernorat">Code_Gouvernorat</option>
+        <option value="code_client">Code_Client</option>
+        <option value="email">Email</option>
+        <option value="type_compte">Type_Compte</option>
+        <option value="rue">Rue</option>
+        <option value="ville">Ville</option>
+        <option value="localite">Localité</option>
+        <option value="delegation">Délégation</option>
+        <option value="code_postal">Code Postal</option>
+        <option value="tel_fixe">Téléphone Fixe</option>
+        <option value="actif">Actif</option>
+        <option value="date_ajout">Date Ajout</option>
+        <option value="date_modification">Date Modification</option>
+        <option value="guid">GUID</option>
+        <option value="type_operation">Type Opération</option>
+        <option value="sms">SMS</option>
+        <option value="image">Image</option>
+        <option value="num_carte_fidelite">Numéro Carte Fidélité</option>
+        <option value="etat_carte_fidelite">État Carte Fidélité</option>
+        <option value="isweb">Is Web</option>
+        <option value="sla">SLA</option>
+    </select>
+
+    <label for="operation">Opération :</label>
+    <select name="operation" id="operation">
+        <option value="select">SELECT</option>
+        <option value="insert">INSERT</option>
+        <option value="update">UPDATE</option>
+        <option value="delete">DELETE</option>
+    </select>
+
+    <label for="new">Nouvelle valeur :</label>
+    <input type="text" name="new" id="new" placeholder="Entrez la nouvelle valeur" />
+
+    <label for="input_value">Condition :</label>
+    <select name="where">
+        <option value="code_compte">Code Compte</option>
+        <option value="code_gouvernorat">Code_Gouvernorat</option>
+        <option value="code_client">Code_Client</option>
+        <option value="email">Email</option>
+        <option value="type_compte">Type_Compte</option>
+        <option value="rue">Rue</option>
+        <option value="ville">Ville</option>
+        <option value="localite">Localité</option>
+        <option value="delegation">Délégation</option>
+        <option value="code_postal">Code Postal</option>
+        <option value="tel_fixe">Téléphone Fixe</option>
+        <option value="actif">Actif</option>
+        <option value="date_ajout">Date Ajout</option>
+        <option value="date_modification">Date Modification</option>
+        <option value="guid">GUID</option>
+        <option value="type_operation">Type Opération</option>
+        <option value="sms">SMS</option>
+        <option value="image">Image</option>
+        <option value="num_carte_fidelite">Numéro Carte Fidélité</option>
+        <option value="etat_carte_fidelite">État Carte Fidélité</option>
+        <option value="isweb">Is Web</option>
+        <option value="sla">SLA</option>
+    </select>
+    <input type="text" name="where_condition" id="where_condition" placeholder="Entrez vos conditions ici" />
+
+    <input type="submit" name="execute_mysql" value="Exécuter" />
+</form>
+
+<div class="result">
+    {% if query %}
+        <h3>Requête SQL :</h3>
+        <pre>{{ query }}</pre>
+    {% endif %}
+
+    {% if result %}
+        <h3>Résultat :</h3>
+        <div>
+            {% if operation == 'select' %}
+                <table>
+                    {% for row in result %}
+                    <tr>
+                        {% for col in row %}
+                        <td>{{ col }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                {{ result }}
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/c.css' %}">
+<div class="container">
+    <h1>Choisissez votre base de données</h1>
+    <div class="button-container">
+        <a href="{% url 'authentification' %}?system=SQL">
+            <button class="button">SQL</button>
+        </a>
+        <a href="{% url 'authentification' %}?system=MYSQL">
+            <button class="button">MySQL</button>
+        </a>
+    </div>
+</div>

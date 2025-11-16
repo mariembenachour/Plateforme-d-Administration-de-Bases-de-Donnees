@@ -1,0 +1,30 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/c2.css' %}" />
+<h2>Historique des Requêtes</h2>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>Utilisateur</th>
+      <th>Système</th>
+      <th>Requête</th>
+      <th>Opération</th>
+      <th>Horodatage</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for entry in history %}
+    <tr>
+      <td>{{ entry.username }}</td>
+      <td>{{ entry.system }}</td>
+      <td>{{ entry.query }}</td>
+      <td>{{ entry.operation }}</td>
+      <td>{{ entry.timestamp }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5">Aucun historique disponible.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

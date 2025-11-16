@@ -1,0 +1,28 @@
+from django.db import models
+
+class Comptes(models.Model):
+    code_compte = models.AutoField(primary_key=True)
+    code_gouvernorat = models.IntegerField(null=True, blank=True)
+    code_client = models.CharField(max_length=255, null=True, blank=True)
+    email = models.EmailField(max_length=255, null=True, blank=True)
+    mdp = models.CharField(max_length=255, null=True, blank=True)
+    type_compte = models.CharField(max_length=10, choices=[('pro', 'Pro'), ('part', 'Part')], null=True, blank=True)
+    rue = models.CharField(max_length=255, null=True, blank=True)
+    ville = models.CharField(max_length=255, null=True, blank=True)
+    localite = models.CharField(max_length=255, null=True, blank=True)
+    delegation = models.CharField(max_length=255, null=True, blank=True)
+    code_postal = models.CharField(max_length=255, null=True, blank=True)
+    tel_fixe = models.CharField(max_length=255, null=True, blank=True)
+    actif = models.BooleanField(default=True)
+    date_ajout = models.DateTimeField(auto_now_add=True)
+    date_modification = models.DateTimeField(null=True, blank=True)
+    date_last_connected = models.DateTimeField(auto_now=True)
+    guid = models.CharField(max_length=36)
+    type_operation = models.CharField(max_length=10)
+    sms = models.BooleanField(default=False)
+    image = models.CharField(max_length=255, null=True, blank=True)
+    num_carte_fidelite = models.BigIntegerField(null=True, blank=True)
+    etat_carte_fidelite = models.IntegerField(default=0)
+    isweb = models.BooleanField(null=True, blank=True)
+    sla = models.BooleanField(default=False)
+    
